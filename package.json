@@ -1,0 +1,25 @@
+{
+  "name": "feeds",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Feeds, every track and bus that sends to a bus, in LUNA's side panel. A LUNA Add On built with @uaudio/luna-builder-sdk",
+  "scripts": {
+    "vendor": "mkdir -p vendor && cp ../../luna-builder-sdk/dist/luna.global.js vendor/",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "serve": "ua-builder serve",
+    "install-addon": "ua-builder install",
+    "pack": "ua-builder pack"
+  },
+  "devDependencies": {
+    "@uaudio/luna-builder-sdk": "file:../../luna-builder-sdk",
+    "vite": "8.3.0",
+    "vitest": "5.0.1"
+  },
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/midfield23/Feeds"
+  }
+}
