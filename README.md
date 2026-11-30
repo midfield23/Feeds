@@ -40,8 +40,8 @@ npx ua-builder serve      # http://localhost:8790/ ; with LUNA running it shows 
 npx ua-builder pack       # build Feeds.lunaaddon, then double-click it to install
 ```
 
-To try a build in LUNA, install the packed `Feeds.lunaaddon` (double-click it). On LUNA 3.1.2
-under macOS, `npx ua-builder install`, which symlinks this folder into LUNA's Add Ons folder,
+To try a build in LUNA, install the packed `Feeds.lunaaddon` (double-click it). On macOS,
+`npx ua-builder install`, which symlinks this folder into LUNA's Add Ons folder,
 listed Feeds but left its Browser panel blank (LUNA's grey, no page at all). The cause is not
 pinned down; installing the `.lunaaddon` instead works.
 
