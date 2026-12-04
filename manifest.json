@@ -2,7 +2,7 @@
     "package_name": "Feeds",
     "id": "com.tobaccoroadstudios.feeds",
     "title": "Feeds",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "manufacturer": "Tobacco Road Studios",
     "description": "Every track and bus that sends to a bus, whichever send slot it uses, in LUNA's side panel. Send level, mute and pre/post for each source.",
     "categories": ["Mixing & Mastering", "Workflow"],
