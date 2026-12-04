@@ -82,7 +82,7 @@ function createRow(source) {
       <button class="name" type="button" title="Select in LUNA"></button>
       <span class="kind" hidden></span>
       <span class="slot" title="Send slot"></span>
-      <button class="tog mute" type="button" title="Mute this send">M</button>
+      <button class="tog mute" type="button" title="Mute this send" aria-label="Mute send">M</button>
       <button class="tog pre" type="button" title="Pre- or post-fader"></button>
     </div>
     <div class="line">
@@ -361,17 +361,30 @@ function wireToolbar() {
   const metersItem = menu.querySelector('[data-act=meters]');
   const paintMenu = () => (metersItem.textContent = view.meters ? 'Hide meters' : 'Show meters');
   paintMenu();
-  $('menu-button').onclick = (e) => {
+  const menuButton = $('menu-button');
+  const showMenu = (open) => {
+    menu.hidden = !open;
+    menuButton.setAttribute('aria-expanded', String(open));
+  };
+  menuButton.onclick = (e) => {
     e.stopPropagation();
-    menu.hidden = !menu.hidden;
+    showMenu(menu.hidden);
   };
   document.addEventListener('click', (e) => {
-    if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true;
+    if (!menu.hidden && !menu.contains(e.target)) showMenu(false);
+  });
+  // Escape is LUNA's key: claim it only while the menu is open, and only inside it.
+  menu.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.isComposing) return;
+    e.preventDefault();
+    e.stopPropagation();
+    showMenu(false);
+    menuButton.focus();
   });
   menu.onclick = (e) => {
-    const act = e.target.dataset.act;
+    const act = e.target.closest('[data-act]')?.dataset.act;
     if (!act) return;
-    menu.hidden = true;
+    showMenu(false);
     if (act === 'reload') {
       // LUNA keeps a closed panel's page running; this loads Feeds' files afresh.
       location.reload();
