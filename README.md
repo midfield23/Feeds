@@ -6,7 +6,7 @@ LUNA's Bus Spill shows the tracks whose main output goes to a bus, never the one
 it through a send. And sends only line up on the mixer when every track uses the same slot.
 Feeds lists them all in one place.
 
-![Feeds in LUNA's side panel, showing the four sends that feed a CHAMBER bus, each with its slot, mute, pre/post and send level](https://raw.githubusercontent.com/midfield23/Feeds/main/.github/screenshot.png)
+![Feeds in LUNA's side panel, showing the two sends that feed a PLATE bus, each with its color, slot, mute, pre/post, send level and meter](https://raw.githubusercontent.com/midfield23/Feeds/main/.github/screenshot.png)
 
 - **Pick a bus.** Feeds follows the bus selected in LUNA. Clicking a track keeps the bus you
   were on. Choose a bus from the menu to pin it; **Follow** goes back to following.
